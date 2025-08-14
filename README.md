@@ -1,80 +1,115 @@
-# Jr Backend Engineer Code Challenge
+# API de Chistes de Chuck Norris
 
-- **Estimated time:** 20 minutes
-- **Difficulty:** Junior
-- **Suggested stack:** Any (NodeJS, Python, Ruby, Go, etc.)
+Este es un mini proyecto en **Python + Flask** que sirve como “puente” para la [API pública de Chuck Norris](https://api.chucknorris.io/).
 
-### Your goal:
+La idea es simple: desde aquí puedes pedir las categorías de chistes disponibles y sacar un chiste aleatorio de la categoría que quieras.
 
-Build a backend application that
-exposes the endpoints described below, consumes data from the specified public APIs and returns the responses also described below.
+---
 
-#### Context: 
-The Chuck Norris API lets you retrieve random jokes, category-specific jokes, search for jokes
-by keyword, and even personalize jokes with usernames. The original app even predates Slack!
-But for this challenge, we'll focus only on two endpoints.
+## Qué necesitas antes de empezar
 
-### Requirements
+* **Python 3.8 o superior**
+* `pip` para instalar dependencias
 
-#### Expose your app through the port `5000`.
+---
 
-1. GET `/categories`
+## Cómo ponerlo a correr
 
-Returns a list of the available joke categories.
+1. **Clona este repo** (o crea la misma estructura de archivos en tu compu):
 
-Internally calls:
-https://api.chucknorris.io/jokes/categories
+   ```bash
+   git clone https://github.com/tu-usuario/tu-repositorio.git
+   cd tu-repositorio
+   ```
 
-Expected response:
+2. **Instala las dependencias**:
 
-`
-[
-    "A", 
-    "List", 
-    "Of", 
-    "Jokes", 
-    "Categories"
-]
-`
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-2. GET `joke/{category}`
+3. **Arranca el servidor**:
 
-Returns a random joke from the specified category.
+   ```bash
+   python run.py
+   ```
 
-Internally calls:
-https://api.chucknorris.io/jokes/random?category={category}
+   Si todo va bien, tu API estará viva en:
 
-Expected response:
+   ```
+   http://127.0.0.1:5000
+   ```
 
-`{
-    "id" : "requestId",
-    "url" : "publicApiUrl",
-    "category": "TheCategoryReceived",
-    "value" : "The joke in string"
-}`
+---
 
-#### We expect that you...
+## Endpoints que puedes usar
 
-* Use clear, clean code.
-* Handle edge cases (e.g. invalid category).
-* Return meaningful HTTP status codes.
-* No need for persistence or authentication.
+### Ver todas las categorías
 
-#### Bonus (Optional)
+* **Método:** `GET`
+* **URL:** `/categories`
+* **Ejemplo:**
 
-If you finish early, consider adding:
-* A GET /search?query=term endpoint using:
-https://api.chucknorris.io/jokes/search?query=term
-* Validate that the provided category exists before requesting a joke.
-* Input validation & graceful error handling.
-* A README file with setup/run instructions.
+  ```bash
+  curl http://127.0.0.1:5000/categories
+  ```
+* **Respuesta:**
 
-#### Evaluation Criteria
-* Functional correctness.
-* Code clarity and structure.
-* Error handling and edge case coverage.
-* Ability to consume and transform external APIs.
-* Code reusability and modularity (if applicable).
+  ```json
+  [
+      "animal",
+      "career",
+      "celebrity",
+      "dev",
+      "explicit",
+      "fashion",
+      "food",
+      "history",
+      "money",
+      "movie",
+      "music",
+      "political",
+      "religion",
+      "science",
+      "sport",
+      "travel"
+  ]
+  ```
 
-### Submit your app
-To submit your app, simply create a new branch and commit your changes.
+---
+
+### Sacar un chiste random por categoría
+
+* **Método:** `GET`
+
+* **URL:** `/joke/{nombre-de-la-categoria}`
+
+* **Ejemplo:**
+
+  ```bash
+  curl http://127.0.0.1:5000/joke/dev
+  ```
+
+* **Respuesta:**
+
+  ```json
+  {
+    "id": "pwn69x3otd2yqehdsohbfg",
+    "url": "https://api.chucknorris.io/jokes/pwn69x3otd2yqehdsohbfg",
+    "Categoria": "dev",
+    "Broma": "Chuck Norris's keyboard doesn't have a F1 key, the computer asks him for help."
+  }
+  ```
+
+* **Si pides una categoría que no existe** (ejemplo “programacion”):
+
+  ```bash
+  curl -i http://127.0.0.1:5000/joke/programacion
+  ```
+
+  ```json
+  {
+    "error": "La categoría 'programacion' no es válida."
+  }
+  ```
+
